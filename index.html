@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Quỳnh Giang - Học Tập Online</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; }
+        html, body { height: 100%; background-color: #f6f7f9; color: #333; overflow: hidden; }
+        
+        .app-container {
+            width: 100%;
+            height: 100vh;
+            margin: 0 auto;
+            position: relative;
+            background: #f6f7f9;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Trên điện thoại thật (mọi kích cỡ) app chiếm trọn màn hình.
+           Chỉ khi xem trên màn rộng (tablet/desktop) mới bó lại thành khung điện thoại để dễ xem thử. */
+        @media (min-width: 480px) {
+            .app-container { max-width: 400px; }
+            .bottom-nav { max-width: 400px; }
+        }
+        
+        .error-message { background-color: #ffe6e6; color: #FF0033; padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; margin: 14px 10px; display: none; border: 1px solid #ffb3b3; }
+        .success-message { background-color: #e6ffe6; color: #009933; padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; margin: 14px 10px; display: none; border: 1px solid #b3ffb3; }
+        
+        .logo-header { text-align: center; margin: 20px 0; }
+        .logo-img { width: 150px; height: auto; display: block; margin: 0 auto; }
+        
+        .card-main { background: #ffffff; border-radius: 16px; padding: 20px 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); margin: 14px 10px; }
+        .form-title { font-size: 20px; font-weight: 700; color: #111111; margin-bottom: 4px; }
+        .form-subtitle { font-size: 13px; color: #777777; margin-bottom: 18px; }
+        
+        .input-group { margin-bottom: 16px; }
+        .input-label { font-size: 13px; font-weight: 600; color: #444444; margin-bottom: 6px; display: block; }
+        .input-control { width: 100%; height: 44px; border: 1px solid #e2e2e2; border-radius: 8px; padding: 0 12px; font-size: 14px; outline: none; background: #ffffff; }
+
+        .phone-input-row { display: flex; gap: 8px; }
+        .phone-dial-select { width: 96px; height: 44px; border: 1px solid #e2e2e2; border-radius: 8px; padding: 0 6px; font-size: 13px; background: #fff; outline: none; flex-shrink: 0; }
+        .phone-input-row .input-control { flex: 1; }
+
+        .input-with-eye { position: relative; }
+        .input-with-eye .input-control { padding-right: 42px; }
+        .input-eye-toggle { position: absolute; right: 2px; top: 0; height: 44px; width: 38px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; background: none; border: none; color: #6b7280; user-select: none; }
+        
+        .btn-primary { width: 100%; height: 46px; background-color: #FF0033; color: #ffffff; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 4px; }
+        
+        .card-grid { background: #ffffff; border-radius: 16px; padding: 16px 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); margin: 0 10px 14px 10px; display: flex; align-items: center; }
+        .grid-item { flex: 1; text-align: center; cursor: pointer; }
+        .grid-item:first-child { border-right: 1px solid #f0f0f0; }
+        .icon-badge { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; }
+        .icon-badge.red { background-color: #FFE6EA; }
+        .icon-badge.gray { background-color: #f3f3f5; }
+        .grid-text { font-size: 13px; font-weight: 600; }
+        .grid-text.red { color: #FF0033; }
+        .grid-text.dark { color: #333333; }
+        
+        .card-zalo { background: #ffffff; border-radius: 16px; padding: 14px 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); margin: 0 10px 24px 10px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+        .zalo-left { display: flex; align-items: center; gap: 12px; }
+        .zalo-icon-badge { width: 40px; height: 40px; background-color: #FFE6EA; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .zalo-title { font-size: 13px; font-weight: 700; color: #111111; margin-bottom: 2px; }
+        .zalo-desc { font-size: 11px; color: #777777; }
+        
+        .link-guest { text-align: center; font-size: 13px; font-weight: 600; color: #FF0033; text-decoration: underline; cursor: pointer; display: block; margin-bottom: 20px; }
+        
+        #programScreen, #homeScreen, #registerScreen, #forgotScreen, #eventScreen, #journalScreen, #menuScreen, #changePassScreen, #loginScreen, #checkoutScreen, #orderCompleteScreen { 
+            display: none; 
+            flex: 1; 
+            overflow-y: auto; 
+            padding-bottom: 80px; 
+        }
+
+        .search-bar-container { background: #f0f0f2; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; margin: 10px 10px 20px 10px; }
+        .search-input { border: none; background: transparent; outline: none; font-size: 14px; color: #333; width: 65%; }
+        .search-input::placeholder { color: #999999; }
+        .search-count { font-size: 13px; color: #777777; font-weight: 500; }
+
+        .public-course-card { background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.03); margin: 0 10px 20px 10px; padding-bottom: 16px; }
+        .course-banner { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #000; }
+        .public-course-title { font-size: 15px; font-weight: 700; color: #111111; padding: 12px 16px 12px 16px; }
+        .public-course-price { display: none !important; }
+        .btn-view-now { width: calc(100% - 32px); height: 42px; background-color: #FF0033; color: #ffffff; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; margin: 0 16px; }
+
+        /* HEADER TOP RED */
+        .top-red-header { background-color: #FF0033; color: #ffffff; height: 50px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.1); z-index: 1000; }
+        .top-back-btn { font-size: 22px; cursor: pointer; width: 30px; }
+        .top-red-title { font-size: 17px; font-weight: 700; flex: 1; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .bell-icon { font-size: 20px; cursor: pointer; position: relative; width: 30px; text-align: right; }
+        .bell-dot { position: absolute; top: 0; right: 0; width: 8px; height: 8px; background-color: #FFCC00; border-radius: 50%; border: 1px solid #FF0033; }
+
+        /* BOTTOM NAV */
+        .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; background: #ffffff; border-top: 1px solid #eaeaea; display: none; justify-content: space-around; align-items: center; padding: 8px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.04); z-index: 1000; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; color: #777777; cursor: pointer; flex: 1; text-decoration: none; }
+        .nav-icon { font-size: 20px; margin-bottom: 2px; }
+        .nav-item.active { color: #FF0033; font-weight: 700; }
+        .nav-item.active .nav-icon-bg { background-color: #FFE6EA; border-radius: 8px; padding: 2px 12px; }
+
+        .content-box { padding: 12px 10px; }
+
+        /* SỰ KIỆN */
+        .event-card-full { background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.03); margin-bottom: 16px; border: 1px solid #eee; }
+        .event-banner-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #000; }
+        .event-body-content { padding: 14px 16px; }
+        .event-date-text { font-size: 12px; color: #FF0033; font-weight: 700; margin-bottom: 6px; text-transform: uppercase; }
+        .event-title-text { font-size: 16px; font-weight: 800; color: #111; line-height: 1.4; margin-bottom: 8px; }
+        .event-desc-text { font-size: 13px; color: #666; margin-bottom: 14px; line-height: 1.4; }
+        .btn-event-ticket { width: 100%; height: 42px; background-color: #FF0033; color: #ffffff; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; }
+
+        .journal-input { width: 100%; height: 120px; border: 1px solid #ddd; border-radius: 10px; padding: 12px; font-size: 14px; outline: none; margin-bottom: 12px; resize: none; }
+
+        /* PROFILE */
+        .user-profile-card { background: #ffffff; border-radius: 16px; padding: 16px; margin-bottom: 12px; display: flex; gap: 14px; align-items: flex-start; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+        .avatar-container { position: relative; width: 68px; height: 68px; flex-shrink: 0; cursor: pointer; }
+        .avatar-box { width: 100%; height: 100%; border-radius: 14px; border: 2px solid #D4AF37; background: #fff8eb; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: bold; color: #D4AF37; overflow: hidden; }
+        .avatar-box img { width: 100%; height: 100%; object-fit: cover; }
+        .cam-badge { position: absolute; bottom: -4px; left: -4px; width: 22px; height: 22px; background: #FF0033; border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 11px; border: 2px solid #fff; }
+        .crown-badge { position: absolute; bottom: -4px; right: -4px; width: 22px; height: 22px; background: #FF0033; border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 11px; border: 2px solid #fff; }
+        
+        .profile-info { flex: 1; }
+        .profile-name { font-size: 16px; font-weight: 800; color: #111; margin-bottom: 4px; }
+        .profile-sub { font-size: 12px; color: #666; margin-bottom: 3px; word-break: break-all; }
+        .member-tag { display: none; align-items: center; gap: 4px; background: #111111; color: #ffffff; border-radius: 6px; padding: 4px 10px; font-size: 10px; font-weight: 800; border: 1px solid #D4AF37; }
+        .guest-tag { display: inline-block; font-size: 11px; color: #888; font-style: italic; }
+
+        .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+        .menu-grid-item { background: #ffffff; border-radius: 14px; padding: 18px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.02); cursor: pointer; }
+        .menu-grid-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 8px; }
+        .menu-grid-text { font-size: 13px; font-weight: 700; color: #222222; }
+
+        .app-version-text { text-align: center; font-size: 12px; color: #aaaaaa; margin: 10px 0 20px 0; }
+
+        /* MÀN HÌNH XEM BÀI HỌC */
+        #courseDetailScreen {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+            height: calc(100vh - 50px);
+            overflow: hidden;
+        }
+
+        .fixed-top-section {
+            flex-shrink: 0;
+            background: #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            z-index: 10;
+        }
+
+        .detail-banner-container { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #000; display: flex; align-items: center; justify-content: center; }
+        .detail-banner-img { width: 100%; height: 100%; object-fit: cover; }
+        .video-player-iframe { width: 100%; height: 100%; border: none; }
+        .btn-play-overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #FF0033; color: #fff; padding: 12px 26px; border-radius: 10px; font-weight: 700; font-size: 15px; border: none; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.3); z-index: 10; }
+
+        /* PAYWALL MÀN HÌNH KHÓA & NÚT NÂNG CẤP */
+        .paywall-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; text-align: center; color: #fff; z-index: 20; }
+        .paywall-title { font-size: 15px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+        .paywall-desc { font-size: 11px; color: #d1d5db; margin-bottom: 12px; }
+        .paywall-price { font-size: 15px; font-weight: 700; color: #FF0033; background: #fff; padding: 4px 14px; border-radius: 20px; margin-bottom: 14px; }
+        .btn-upgrade-paywall { width: 180px; height: 42px; background-color: #FF0033; color: #ffffff; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(255,0,51,0.4); }
+
+        .detail-course-title { font-size: 16px; font-weight: 800; color: #111; padding: 12px 16px; background: #fff; border-bottom: 1px solid #f0f0f0; word-break: break-word; }
+        
+        .course-tabs { display: flex; background: #fff; border-bottom: 1px solid #eee; }
+        .tab-btn { flex: 1; text-align: center; padding: 12px 0; font-size: 14px; font-weight: 600; color: #666; cursor: pointer; border-bottom: 3px solid transparent; }
+        .tab-btn.active { color: #FF0033; border-bottom: 3px solid #FF0033; font-weight: 700; }
+
+        .lessons-scroll-area {
+            flex: 1;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 12px 10px 80px 10px;
+            background: #f6f7f9;
+        }
+
+        .chapter-group-title { font-size: 15px; font-weight: 800; color: #111; margin: 12px 0 8px 0; padding-left: 4px; display: flex; align-items: center; gap: 6px; }
+        
+        .lesson-item-card { display: flex; align-items: center; justify-content: space-between; background: #fff; padding: 12px; margin-bottom: 10px; border-radius: 12px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.02); transition: all 0.2s; border: 1px solid transparent; }
+        
+        .lesson-item-card.active { background: #FFE6EA; border-color: #FF0033; }
+        .lesson-item-card.active .lesson-title-text { color: #FF0033; font-weight: 800; }
+
+        .lesson-left-wrapper { display: flex; align-items: center; gap: 12px; flex: 1; }
+        .lesson-thumb-box { position: relative; width: 95px; height: 56px; border-radius: 8px; overflow: hidden; flex-shrink: 0; background: #000; }
+        .lesson-thumb-img { width: 100%; height: 100%; object-fit: cover; }
+        .lesson-time-badge { position: absolute; bottom: 3px; right: 3px; background: rgba(0, 0, 0, 0.75); color: #fff; font-size: 9px; padding: 2px 5px; border-radius: 4px; font-weight: 600; }
+        
+        .lesson-title-text { font-size: 14px; font-weight: 700; color: #222; line-height: 1.4; padding-right: 8px; flex: 1; }
+        
+        .badge-free { background: #22c55e; color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; flex-shrink: 0; }
+        .badge-purchased { background: #FFE6EA; color: #FF0033; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; flex-shrink: 0; }
+        .badge-lock { background: #f3f4f6; color: #9ca3af; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; flex-shrink: 0; }
+
+        /* TRANG THANH TOÁN ĐƠN HÀNG */
+        .checkout-box { 
+            background: #ffffff; 
+            border: 2px solid #FF0033; 
+            border-radius: 12px; 
+            padding: 14px; 
+            width: 100%; 
+            margin: 10px 0 6px 0; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05); 
+            height: fit-content !important; 
+        }
+        #checkoutScreen {
+            padding: 0 10px;
+            display: flex;
+            flex-direction: column;
+        }
+        .checkout-section-title { font-size: 14px; font-weight: 800; color: #111; margin-bottom: 8px; border-bottom: 2px solid #FF0033; padding-bottom: 4px; text-transform: uppercase; }
+        .checkout-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 13px; }
+        .checkout-table th { border-bottom: 2px solid #eee; padding-bottom: 6px; text-align: left; color: #666; font-size: 12px; }
+        .checkout-table td { padding: 8px 0; border-bottom: 1px solid #f3f4f6; color: #333; }
+        
+        .checkout-input-group { margin-bottom: 10px; }
+        .checkout-input-label { font-size: 12px; font-weight: 700; color: #333; margin-bottom: 3px; display: block; }
+        .checkout-input-control { width: 100%; height: 38px; border: 1px solid #ddd; border-radius: 6px; padding: 0 10px; font-size: 13px; outline: none; background: #fff; }
+
+        /* NÚT QUAY LẠI KHÓA HỌC NẰM BÊN DƯỚI KHUNG ĐƠN HÀNG */
+        .btn-back-checkout { text-align: center; font-size: 14px; font-weight: 600; color: #FF0033; cursor: pointer; display: block; margin: 12px auto 30px auto; width: fit-content; }
+
+        /* TRANG ĐƠN HÀNG HOÀN TẤT (SEPAY QR) */
+        .sepay-card { background: #ffffff; border: 2px solid #FF0033; border-radius: 12px; padding: 16px; width: 100%; margin: 10px 0 6px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: center; height: fit-content !important; }
+        .sepay-qr-img { width: 160px; height: 160px; margin: 8px auto; display: block; object-fit: contain; border: 1px solid #eee; border-radius: 8px; }
+        .copy-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #f3f4f6; font-size: 13px; text-align: left; }
+        .btn-copy { background: #ffe6ea; color: #FF0033; border: 1px solid #ffb3b3; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+
+        /* POPUP HIỂN THỊ CHO KHÁCH */
+        .live-popup-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 99999; display: flex; align-items: center; justify-content: center; padding: 16px; }
+        .live-popup-box { position: relative; background-size: cover; background-position: center; border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,.35); max-width: 94vw; max-height: 92vh; overflow: hidden; flex-shrink: 0; }
+        .live-popup-close { position: absolute; top: 10px; right: 12px; width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,0.9); color: #333; border: none; font-size: 15px; font-weight: 800; cursor: pointer; z-index: 5; }
+        .live-popup-el { position: absolute; box-sizing: border-box; display: flex; align-items: center; overflow: hidden; }
+        .live-popup-el input { width: 100%; height: 100%; border: 1px solid #d1d5db; border-radius: 6px; padding: 0 10px; font-size: 13px; outline: none; box-sizing: border-box; background: #fff; }
+        .live-popup-el button { width: 100%; height: 100%; border: none; border-radius: 6px; cursor: pointer; }
+    </style>
+
+    <!-- FIREBASE ENGINE -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- THANH TOP HEADER MÀU ĐỎ -->
+        <div class="top-red-header" id="topRedHeader" style="display: none;">
+            <div class="top-back-btn" id="topBackBtn" style="display:none;" onclick="goBackFromDetail()">‹</div>
+            <div class="top-red-title" id="topHeaderTitle">Sự kiện</div>
+            <div class="bell-icon" onclick="alert('Không có thông báo mới!')">🔔<div class="bell-dot"></div></div>
+        </div>
+
+        <!-- 1. MÀN HÌNH ĐĂNG NHẬP -->
+        <div id="loginScreen">
+            <div class="logo-header">
+                <img class="logo-img" src="https://lh3.googleusercontent.com/d/1OQY26nqyYDVSa-9w_OSu9-7E62msheKn" alt="Master Quỳnh Giang">
+            </div>
+
+            <div id="errorMessageLogin" class="error-message"></div>
+            <div id="successMessageLogin" class="success-message"></div>
+
+            <div class="card-main">
+                <h2 class="form-title">Đăng nhập</h2>
+                <p class="form-subtitle">Nhập số điện thoại và mật khẩu.</p>
+
+                <div class="input-group">
+                    <label class="input-label">Số điện thoại</label>
+                    <div class="phone-input-row">
+                        <select id="phoneDialCode" class="phone-dial-select"></select>
+                        <input type="tel" id="phoneInput" class="input-control" placeholder="0912345678">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">Mật khẩu</label>
+                    <div class="input-with-eye">
+                        <input type="password" id="passwordInput" class="input-control" placeholder="••••••••">
+                        <span class="input-eye-toggle" onclick="togglePasswordVisibility('passwordInput', this)">👁️</span>
+                    </div>
+                </div>
+
+                <button class="btn-primary" onclick="handleLogin()">Đăng nhập</button>
+            </div>
+
+            <div class="card-grid">
+                <div class="grid-item" onclick="showScreen('registerScreen')">
+                    <div class="icon-badge red">👤</div>
+                    <div class="grid-text red">Đăng ký tài khoản</div>
+                </div>
+
+                <div class="grid-item" onclick="showScreen('forgotScreen')">
+                    <div class="icon-badge gray">🔑</div>
+                    <div class="grid-text dark">Quên mật khẩu?</div>
+                </div>
+            </div>
+
+            <div class="card-zalo" onclick="showScreen('forgotScreen')">
+                <div class="zalo-left">
+                    <div class="zalo-icon-badge">💬</div>
+                    <div>
+                        <div class="zalo-title">Đã đăng ký nhưng chưa nhập OTP?</div>
+                        <div class="zalo-desc">Hoàn tất xác thực qua Zalo để đăng nhập</div>
+                    </div>
+                </div>
+                <div style="color: #999; font-weight: bold;">›</div>
+            </div>
+
+            <div class="link-guest" onclick="showScreen('programScreen')">Xem chương trình học không cần đăng nhập</div>
+        </div>
+
+        <!-- 2. MÀN HÌNH ĐĂNG KÝ -->
+        <div id="registerScreen">
+            <div class="logo-header">
+                <img class="logo-img" src="https://lh3.googleusercontent.com/d/1OQY26nqyYDVSa-9w_OSu9-7E62msheKn" alt="Master Quỳnh Giang">
+            </div>
+
+            <div id="errorMessageReg" class="error-message"></div>
+
+            <div class="card-main">
+                <h2 class="form-title">Đăng ký tài khoản</h2>
+                <p class="form-subtitle">Điền thông tin để tạo tài khoản học viên mới.</p>
+
+                <div class="input-group">
+                    <label class="input-label">Họ và tên</label>
+                    <input type="text" id="regName" class="input-control" placeholder="Nhập họ và tên">
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">Số điện thoại</label>
+                    <div class="phone-input-row">
+                        <select id="regPhoneDialCode" class="phone-dial-select"></select>
+                        <input type="tel" id="regPhone" class="input-control" placeholder="Nhập số điện thoại">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">Email</label>
+                    <input type="email" id="regEmail" class="input-control" placeholder="Nhập địa chỉ email">
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">Mật khẩu</label>
+                    <div class="input-with-eye">
+                        <input type="password" id="regPassword" class="input-control" placeholder="••••••••">
+                        <span class="input-eye-toggle" onclick="togglePasswordVisibility('regPassword', this)">👁️</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">Nhập lại mật khẩu</label>
+                    <div class="input-with-eye">
+                        <input type="password" id="regPasswordConfirm" class="input-control" placeholder="••••••••">
+                        <span class="input-eye-toggle" onclick="togglePasswordVisibility('regPasswordConfirm', this)">👁️</span>
+                    </div>
+                </div>
+
+                <button class="btn-primary" onclick="handleRegister()">ĐĂNG KÝ HỌC VIÊN</button>
+            </div>
+
+            <div class="btn-back" onclick="showScreen('loginScreen')">← Quay lại đăng nhập</div>
+        </div>
+
+        <!-- 3. MÀN HÌNH CHƯƠNG TRÌNH HỌC -->
+        <div id="programScreen">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 10px 0 10px;">
+                <h3 style="color:#FF0033; font-size: 20px; font-weight: 800;">Chương trình học</h3>
+                <span style="color:#FF0033; font-weight:700; font-size:14px; cursor:pointer;" onclick="showScreen('loginScreen')">Đăng nhập</span>
+            </div>
+
+            <div class="search-bar-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="Tìm kiếm khóa học..." oninput="filterCourses()">
+                <span id="courseCount" class="search-count">0 khóa học</span>
+            </div>
+
+            <div id="publicCourseList">Đang tải danh sách khóa học...</div>
+            <div class="btn-back" onclick="showScreen('loginScreen')">← Quay lại đăng nhập</div>
+        </div>
+
+        <!-- 4. MÀN HÌNH QUÊN MẬT KHẨU -->
+        <div id="forgotScreen">
+            <div class="logo-header">
+                <img class="logo-img" src="https://lh3.googleusercontent.com/d/1OQY26nqyYDVSa-9w_OSu9-7E62msheKn" alt="Master Quỳnh Giang">
+            </div>
+            <div class="card-main">
+                <h2 class="form-title">Xác thực OTP Zalo</h2>
+                <div class="input-group">
+                    <label class="input-label">Số điện thoại</label>
+                    <input type="text" id="forgotPhone" class="input-control" placeholder="0912345678">
+                </div>
+                <button class="btn-primary" onclick="alert('Mã OTP đã được gửi tới Zalo!')">GỬI OTP ZALO</button>
+            </div>
+            <div class="btn-back" onclick="showScreen('loginScreen')">← Quay lại đăng nhập</div>
+        </div>
+
+        <!-- 5. MÀN HÌNH 📅 SỰ KIỆN -->
+        <div id="eventScreen" class="content-box">
+            <div id="eventsListContainer">Đang tải danh sách sự kiện...</div>
+        </div>
+
+        <!-- 6. MÀN HÌNH 🎓 HỌC ONLINE -->
+        <div id="homeScreen">
+            <div class="search-bar-container">
+                <input type="text" id="searchInputUser" class="search-input" placeholder="Tìm kiếm khóa học..." oninput="filterUserCourses()">
+                <span id="courseCountUser" class="search-count">0 khóa học</span>
+            </div>
+            <div id="userCourseList"></div>
+        </div>
+
+        <!-- 7. MÀN HÌNH CHI TIẾT KHÓA HỌC -->
+        <div id="courseDetailScreen">
+            <div class="fixed-top-section">
+                <div class="detail-banner-container" id="mediaPlayerBox">
+                    <img class="detail-banner-img" id="detailBannerImg" src="">
+                    <button class="btn-play-overlay" id="btnPlayOverlay" onclick="startFirstVideo()">Học ngay</button>
+                </div>
+                
+                <div class="detail-course-title" id="detailCourseTitle">--</div>
+                <div id="videoSpeedControl"></div>
+                <div id="lessonCompleteBox"></div>
+
+                <div class="course-tabs">
+                    <div class="tab-btn active" id="tabLessons" onclick="switchDetailTab('lessons')">Bài học</div>
+                    <div class="tab-btn" id="tabContent" onclick="switchDetailTab('content')">Nội dung</div>
+                    <div class="tab-btn" id="tabDocs" onclick="switchDetailTab('docs')">Tài liệu</div>
+                </div>
+            </div>
+
+            <div class="lessons-scroll-area" id="detailTabContent">
+                <div id="lessonsContainer">Đang tải danh sách bài học...</div>
+            </div>
+        </div>
+
+        <!-- 7.1 MÀN HÌNH ĐẶT HÀNG / THANH TOÁN -->
+        <div id="checkoutScreen">
+            <div class="checkout-box">
+                <div class="checkout-section-title">Thông tin thanh toán</div>
+                
+                <div class="checkout-input-group">
+                    <label class="checkout-input-label">Họ và tên *</label>
+                    <input type="text" id="checkoutName" class="checkout-input-control" placeholder="Nhập họ và tên">
+                </div>
+
+                <div class="checkout-input-group">
+                    <label class="checkout-input-label">Số điện thoại *</label>
+                    <input type="text" id="checkoutPhone" class="checkout-input-control" placeholder="Nhập số điện thoại">
+                </div>
+
+                <div class="checkout-input-group">
+                    <label class="checkout-input-label">Email *</label>
+                    <input type="email" id="checkoutEmail" class="checkout-input-control" placeholder="Nhập địa chỉ email">
+                </div>
+
+                <div class="checkout-section-title" style="margin-top: 14px;">Đơn hàng của bạn</div>
+                
+                <table class="checkout-table">
+                    <thead>
+                        <tr>
+                            <th>SẢN PHẨM</th>
+                            <th style="text-align: right;">TẠM TÍNH</th>
+                        </tr>
+                    </thead>
+                    <tbody id="checkoutTableBody">
+                        <!-- Đổ dữ liệu sản phẩm động -->
+                    </tbody>
+                </table>
+
+                <button class="btn-primary" style="background-color: #FF0033; height: 42px; font-size: 14px; margin-top: 6px;" onclick="handlePlaceOrder()">ĐẶT HÀNG</button>
+            </div>
+            
+            <div class="btn-back-checkout" onclick="goBackFromDetail()">← Quay lại khóa học</div>
+        </div>
+
+        <!-- 7.2 MÀN HÌNH ĐƠN HÀNG HOÀN TẤT (SEPAY QR - ĐÃ SỬA SẠCH SẼ, HOẠT ĐỘNG HOÀN HẢO MŨI TÊN TRÊN CÙNG) -->
+        <div id="orderCompleteScreen">
+            <div class="sepay-card">
+                <h3 style="font-size: 15px; font-weight: 800; color: #111; margin-bottom: 2px;">ĐƠN HÀNG HOÀN TẤT</h3>
+                <p style="font-size: 11px; color: #666; margin-bottom: 10px;">Thanh toán qua chuyển khoản ngân hàng</p>
+                
+                <div style="font-size: 11px; font-weight: 600; color: #444; margin-bottom: 4px;">Cách 1: Mở app ngân hàng và quét mã QR</div>
+                <img id="completeQrImg" class="sepay-qr-img" src="" alt="SePay QR">
+
+                <div style="font-size: 11px; font-weight: 600; color: #444; margin: 10px 0 4px 0; text-align: left;">Cách 2: Chuyển khoản thủ công</div>
+                
+                <div class="copy-row">
+                    <div>
+                        <div style="font-size: 10px; color: #777;">Ngân hàng</div>
+                        <div style="font-weight: 700; font-size: 12px;" id="compBankName">MBBank</div>
+                    </div>
+                    <button class="btn-copy" onclick="copyText('compBankName')">Sao chép</button>
+                </div>
+
+                <div class="copy-row">
+                    <div>
+                        <div style="font-size: 10px; color: #777;">Chủ tài khoản</div>
+                        <div style="font-weight: 700; font-size: 12px;" id="compOwnerName">LE THI GIANG</div>
+                    </div>
+                    <button class="btn-copy" onclick="copyText('compOwnerName')">Sao chép</button>
+                </div>
+
+                <div class="copy-row">
+                    <div>
+                        <div style="font-size: 10px; color: #777;">Số tài khoản</div>
+                        <div style="font-weight: 700; color: #FF0033; font-size: 12px;" id="compAccountNo">0765232368</div>
+                    </div>
+                    <button class="btn-copy" onclick="copyText('compAccountNo')">Sao chép</button>
+                </div>
+
+                <div class="copy-row">
+                    <div>
+                        <div style="font-size: 10px; color: #777;">Số tiền</div>
+                        <div style="font-weight: 800; color: #FF0033; font-size: 12px;" id="compAmount">2.990.000 đ</div>
+                    </div>
+                    <button class="btn-copy" onclick="copyText('compAmount')">Sao chép</button>
+                </div>
+
+                <div class="copy-row">
+                    <div>
+                        <div style="font-size: 10px; color: #777;">Nội dung CK</div>
+                        <div style="font-weight: 800; color: #111; font-size: 12px;" id="compSyntax">DH2137</div>
+                    </div>
+                    <button class="btn-copy" onclick="copyText('compSyntax')">Sao chép</button>
+                </div>
+
+                <div style="background: #fef3c7; border: 1px solid #fde68a; border-radius: 6px; padding: 8px; font-size: 10px; color: #92400e; margin-top: 10px; text-align: left; line-height: 1.3;">
+                    ⚠ Lưu ý: Giữ nguyên nội dung chuyển khoản <b id="compSyntaxNote">DH2137</b> để xác nhận tự động.
+                </div>
+
+                <div style="font-size: 11px; color: #15803d; font-weight: 700; margin-top: 10px; margin-bottom: 14px;" id="orderStatusText">Trạng thái: Chờ thanh toán ⏳</div>
+
+                <!-- PHẦN CHI TIẾT ĐƠN HÀNG BÊN DƯỚI -->
+                <div class="checkout-section-title" style="text-align: left; font-size: 13px; margin-top: 16px;">Chi tiết đơn hàng</div>
+                <table class="checkout-table" style="margin-bottom: 0;">
+                    <thead>
+                        <tr>
+                            <th>SẢN PHẨM</th>
+                            <th style="text-align: right;">TẠM TÍNH</th>
+                        </tr>
+                    </thead>
+                    <tbody id="completeTableBody">
+                        <!-- Đổ dữ liệu chi tiết đơn hàng động -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 8. MÀN HÌNH 📖 NHẬT KÝ -->
+        <div id="journalScreen" class="content-box">
+            <div class="card-main" style="margin: 0;">
+                <h3 style="margin-bottom: 10px; font-size: 16px; color:#111;">Ghi chú bài học hôm nay</h3>
+                <textarea class="journal-input" placeholder="Nhập cảm nhận hoặc kiến thức bạn học được hôm nay..."></textarea>
+                <button class="btn-primary" onclick="alert('Đã lưu nhật ký học tập!')">LƯU NHẬT KÝ</button>
+            </div>
+        </div>
+
+        <!-- 9. MÀN HÌNH ☰ MENU TÀI KHOẢN -->
+        <div id="menuScreen" class="content-box">
+            <div class="user-profile-card">
+                <input type="file" id="avatarFileInput" accept="image/*" style="display: none;" onchange="uploadAvatar(event)">
+                
+                <div class="avatar-container" onclick="document.getElementById('avatarFileInput').click()" title="Bấm để đổi ảnh đại diện">
+                    <div class="avatar-box" id="avatarBox">H</div>
+                    <div class="cam-badge">📷</div>
+                    <div class="crown-badge" id="crownBadge" style="display:none;">👑</div>
+                </div>
+                
+                <div class="profile-info">
+                    <div class="profile-name">Họ tên: <span id="profileName">--</span></div>
+                    <div class="profile-sub">Email: <span id="profileEmailDisplay">--</span></div>
+                    <div class="profile-sub">Số điện thoại: <span id="profilePhoneFull">--</span></div>
+                    <div style="display:flex; align-items:center; gap:8px; margin-top:4px;">
+                        <span style="font-size:12px; color:#666;">Hạng thành viên</span>
+                        <div class="member-tag" id="memberTag">👑 MEMBER</div>
+                        <span class="guest-tag" id="guestTag">Học viên mới</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-grid">
+                <div class="menu-grid-item" onclick="switchTabNav('changePassScreen', 'Đổi Mật Khẩu', 'navMenu')">
+                    <div class="menu-grid-icon" style="background:#EEF2FF; color:#4F46E5;">🔒</div>
+                    <div class="menu-grid-text">Mật khẩu</div>
+                </div>
+                
+                <div class="menu-grid-item" onclick="switchTabNav('journalScreen', 'Nhật ký', 'navJournal')">
+                    <div class="menu-grid-icon" style="background:#FFF1F2; color:#E11D48;">📖</div>
+                    <div class="menu-grid-text">Nhật ký của tôi</div>
+                </div>
+
+                <div class="menu-grid-item" onclick="alert('Xem Tài liệu mật')">
+                    <div class="menu-grid-icon" style="background:#FEF3C7; color:#D97706;">📄</div>
+                    <div class="menu-grid-text">Tài liệu mật</div>
+                </div>
+
+                <div class="menu-grid-item" onclick="alert('Xem Chứng chỉ của tôi')">
+                    <div class="menu-grid-icon" style="background:#ECFDF5; color:#059669;">🛡️</div>
+                    <div class="menu-grid-text">Chứng chỉ của tôi</div>
+                </div>
+
+                <div class="menu-grid-item" onclick="alert('Hành trình học tập')">
+                    <div class="menu-grid-icon" style="background:#EFF6FF; color:#2563EB;">🗺️</div>
+                    <div class="menu-grid-text">Hành trình</div>
+                </div>
+
+                <div class="menu-grid-item" onclick="alert('Đặt lịch học 1-1 với Master')">
+                    <div class="menu-grid-icon" style="background:#FFF1F2; color:#E11D48;">📅</div>
+                    <div class="menu-grid-text">Đặt lịch học 1-1</div>
+                </div>
+
+                <div class="menu-grid-item" onclick="alert('Chương trình Đại sứ thương hiệu')">
+                    <div class="menu-grid-icon" style="background:#F0FDF4; color:#16A34A;">🏃</div>
+                    <div class="menu-grid-text">Đại sứ thương hiệu</div>
+                </div>
+
+                <div class="menu-grid-item" onclick="alert('Xem Tin tức')">
+                    <div class="menu-grid-icon" style="background:#FEF3C7; color:#D97706;">📰</div>
+                    <div class="menu-grid-text">Tin tức</div>
+                </div>
+
+                <div class="menu-grid-item" onclick="alert('Hỗ trợ trực tuyến: 0944187586')">
+                    <div class="menu-grid-icon" style="background:#E0F2FE; color:#0284C7;">📞</div>
+                    <div class="menu-grid-text">Hỗ trợ</div>
+                </div>
+
+                <div class="menu-grid-item" onclick="alert('Gửi góp ý về ứng dụng')">
+                    <div class="menu-grid-icon" style="background:#FFF1F2; color:#E11D48;">🤝</div>
+                    <div class="menu-grid-text">Góp ý ứng dụng</div>
+                </div>
+
+                <div class="menu-grid-item" onclick="confirm('Bạn có chắc muốn xóa tài khoản?') && alert('Đã gửi yêu cầu xóa tài khoản!')">
+                    <div class="menu-grid-icon" style="background:#FFE6EA; color:#FF0033;">👤❌</div>
+                    <div class="menu-grid-text" style="color:#FF0033;">Xoá tài khoản</div>
+                </div>
+
+                <div class="menu-grid-item" onclick="handleLogout()">
+                    <div class="menu-grid-icon" style="background:#FFE6EA; color:#FF0033;">🚪</div>
+                    <div class="menu-grid-text" style="color:#FF0033;">Đăng xuất</div>
+                </div>
+            </div>
+
+            <div class="app-version-text">Phiên bản 1.6.2</div>
+        </div>
+
+        <!-- 10. MÀN HÌNH 🔒 ĐỔI MẬT KHẨU -->
+        <div id="changePassScreen" class="content-box">
+            <div id="errorMessageChangePass" class="error-message"></div>
+            <div id="successMessageChangePass" class="success-message"></div>
+
+            <div class="card-main" style="margin: 0;">
+                <h2 class="form-title">Đổi mật khẩu</h2>
+                <p class="form-subtitle">Nhập mật khẩu mới để bảo mật tài khoản.</p>
+
+                <div class="input-group">
+                    <label class="input-label">Mật khẩu mới</label>
+                    <input type="password" id="newPasswordInput" class="input-control" placeholder="••••••••">
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">Nhập lại mật khẩu mới</label>
+                    <input type="password" id="confirmPasswordInput" class="input-control" placeholder="••••••••">
+                </div>
+
+                <button class="btn-primary" onclick="handleChangePassword()">CẬP NHẬT MẬT KHẨU</button>
+            </div>
+
+            <div class="btn-back" onclick="switchTabNav('menuScreen', 'Menu', 'navMenu')">← Quay lại Menu</div>
+        </div>
+
+        <!-- THANH BOTTOM BAR -->
+        <div class="bottom-nav" id="bottomNav">
+            <div class="nav-item active" id="navEvent" onclick="switchTabNav('eventScreen', 'Sự kiện', 'navEvent')">
+                <div class="nav-icon nav-icon-bg">📅</div>
+                <div>Sự kiện</div>
+            </div>
+            <div class="nav-item" id="navOnline" onclick="switchTabNav('homeScreen', 'Chương trình học', 'navOnline')">
+                <div class="nav-icon nav-icon-bg">🎓</div>
+                <div>Học online</div>
+            </div>
+            <div class="nav-item" id="navJournal" onclick="switchTabNav('journalScreen', 'Nhật ký', 'navJournal')">
+                <div class="nav-icon nav-icon-bg">📖</div>
+                <div>Nhật ký</div>
+            </div>
+            <div class="nav-item" id="navMenu" onclick="switchTabNav('menuScreen', 'Menu', 'navMenu')">
+                <div class="nav-icon nav-icon-bg">☰</div>
+                <div>Menu</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FIREBASE ENGINE & LOGIC ĐIỀU HƯỚNG MŨI TÊN TRÊN CÙNG -->
+    <script>
+        const firebaseConfig = {
+          apiKey: "AIzaSyCZVCDeQz6Fd6i1TGdXaM9duLn9BytQcNI",
+          authDomain: "masterquynhgiang-a7346.firebaseapp.com",
+          databaseURL: "https://masterquynhgiang-a7346-default-rtdb.asia-southeast1.firebasedatabase.app",
+          projectId: "masterquynhgiang-a7346",
+          storageBucket: "masterquynhgiang-a7346.firebasestorage.app",
+          messagingSenderId: "494567525648",
+          appId: "1:494567525648:web:fd00e9983c6e4158fea995"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        let currentUserPhone = localStorage.getItem('loggedInPhone') || null;
+        let allCoursesData = {};
+        let currentUserData = {};
+        let globalBankInfo = {};
+        let currentActiveCourseId = null;
+        let activeLessonId = null;
+        let firstLessonData = null;
+        let currentCourseProgress = {};
+        let activeLessonsListenerRef = null;
+
+        window.onload = function() {
+            const savedScreen = localStorage.getItem('currentScreen');
+            const savedTitle = localStorage.getItem('currentTitle');
+            const savedNavId = localStorage.getItem('currentNavId');
+
+            loadEventsFromFirebase();
+            loadActivePopups();
+            loadBankInfo();
+
+            if (currentUserPhone) {
+                listenUserData(currentUserPhone);
+                const defaultScreen = savedScreen && savedScreen !== 'loginScreen' && savedScreen !== 'registerScreen' ? savedScreen : 'eventScreen';
+                const defaultTitle = savedTitle || 'Sự kiện';
+                const defaultNavId = savedNavId || 'navEvent';
+
+                switchTabNav(defaultScreen, defaultTitle, defaultNavId);
+            } else {
+                showScreen('loginScreen');
+            }
+        };
+
+        /* ===== POPUP HIỂN THỊ CHO KHÁCH ===== */
+        function loadActivePopups() {
+            /* Popup CHỈ hiện khi khách vào app qua đúng link chia sẻ riêng của popup đó (?popup=ID).
+               Không tự động hiện popup cho khách vào app bình thường. */
+            const sharedPopupId = new URLSearchParams(window.location.search).get('popup');
+            if (!sharedPopupId) return;
+
+            db.ref('popups/' + sharedPopupId).once('value', (snapshot) => {
+                const popup = snapshot.val();
+                if (popup && popup.enabled !== false) {
+                    popup.id = sharedPopupId;
+                    showLivePopup(popup);
+                }
+            });
+        }
+
+        const POPUP_SVG_ICON_DEFS = {
+            circleArrow: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M13 8l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+            circleCheck: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+            arrowRight: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        };
+        let popupCountdownIntervals = [];
+
+        function showLivePopup(popup) {
+            const shownKey = 'popupShown_' + popup.id;
+            sessionStorage.setItem(shownKey, '1');
+
+            const overlay = document.createElement('div');
+            overlay.className = 'live-popup-overlay';
+            overlay.id = 'livePopupOverlay';
+
+            const elements = popup.elements || {};
+            const elIds = Object.keys(elements).sort((a, b) => (elements[a].zIndex || 0) - (elements[b].zIndex || 0));
+            const countdownElsToStart = [];
+
+            let inner = '';
+            elIds.forEach(elId => {
+                const el = elements[elId];
+                const common = `left:${el.x}px; top:${el.y}px; width:${el.w}px; height:${el.h}px; z-index:${el.zIndex || 1};`;
+                if (el.type === 'text') {
+                    const justify = el.align === 'left' ? 'flex-start' : el.align === 'right' ? 'flex-end' : 'center';
+                    inner += `<div class="live-popup-el" style="${common} font-size:${el.fontSize || 14}px; font-weight:${el.fontWeight || 600}; color:${el.color || '#111'}; ${el.bgColor ? 'background:' + el.bgColor + ';' : ''} justify-content:${justify}; text-align:${el.align || 'center'};">${el.text || ''}</div>`;
+                } else if (el.type === 'input') {
+                    inner += `<div class="live-popup-el" style="${common}"><input type="text" data-el-id="${elId}" placeholder="${el.placeholder || ''}"></div>`;
+                } else if (el.type === 'button') {
+                    const btnAction = el.link
+                        ? `window.open('${el.link}', '_blank')`
+                        : `submitLivePopup('${popup.id}', ${!!(popup.settings && popup.settings.saveDataOnSubmit)})`;
+                    inner += `<div class="live-popup-el" style="${common}"><button style="background:${el.bgColor || '#FF0033'}; color:${el.color || '#fff'}; font-size:${el.fontSize || 14}px; font-weight:${el.fontWeight || 800};" onclick="${btnAction}">${el.text || ''}</button></div>`;
+                } else if (el.type === 'icon') {
+                    const iconSvg = POPUP_SVG_ICON_DEFS[el.iconId] || POPUP_SVG_ICON_DEFS.circleArrow;
+                    inner += `<div class="live-popup-el" style="${common} color:${el.color || '#FF0033'};">${iconSvg}</div>`;
+                } else if (el.type === 'countdown') {
+                    const boxBg = el.bgColor || '#FF0033', boxColor = el.color || '#ffffff';
+                    const numFs = Math.max(10, Math.round((el.fontSize || 20) * 1.3)), labelFs = Math.max(8, Math.round((el.fontSize || 20) * 0.6));
+                    const cdBoxStyle = `flex:1; background:${boxBg}; color:${boxColor}; border-radius:6px; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden;`;
+                    inner += `<div class="live-popup-el" style="${common} display:flex; gap:8px;">
+                        <div style="${cdBoxStyle}"><div id="cdmin_${elId}" style="font-size:${numFs}px; font-weight:800; line-height:1.1;">00</div><div style="font-size:${labelFs}px;">${el.labelMinutes || 'Phút'}</div></div>
+                        <div style="${cdBoxStyle}"><div id="cdsec_${elId}" style="font-size:${numFs}px; font-weight:800; line-height:1.1;">00</div><div style="font-size:${labelFs}px;">${el.labelSeconds || 'Giây'}</div></div>
+                    </div>`;
+                    countdownElsToStart.push({ elId, durationSeconds: el.durationSeconds || 300 });
+                }
+            });
+
+            const bg = popup.bgImage ? `background-image:url('${popup.bgImage}');` : `background-color:${popup.bgColor || '#c0122a'};`;
+            overlay.innerHTML = `
+                <div class="live-popup-box" style="width:${popup.width}px; height:${popup.height}px; ${bg}">
+                    <button class="live-popup-close" onclick="closeLivePopup()">✕</button>
+                    ${inner}
+                </div>
+            `;
+            overlay.addEventListener('click', (e) => { if (e.target === overlay) closeLivePopup(); });
+            document.body.appendChild(overlay);
+
+            countdownElsToStart.forEach(cd => startPopupCountdown(cd.elId, cd.durationSeconds));
+        }
+
+        function startPopupCountdown(elId, durationSeconds) {
+            let remaining = durationSeconds;
+            const minEl = document.getElementById('cdmin_' + elId);
+            const secEl = document.getElementById('cdsec_' + elId);
+            const render = () => {
+                if (!minEl || !secEl) return;
+                minEl.innerText = String(Math.floor(remaining / 60)).padStart(2, '0');
+                secEl.innerText = String(remaining % 60).padStart(2, '0');
+            };
+            render();
+            const timer = setInterval(() => {
+                remaining--;
+                if (remaining <= 0) {
+                    remaining = 0;
+                    render();
+                    clearInterval(timer);
+                    return;
+                }
+                render();
+            }, 1000);
+            popupCountdownIntervals.push(timer);
+        }
+
+        function closeLivePopup() {
+            popupCountdownIntervals.forEach(t => clearInterval(t));
+            popupCountdownIntervals = [];
+            const overlay = document.getElementById('livePopupOverlay');
+            if (overlay) overlay.remove();
+        }
+
+        function submitLivePopup(popupId, saveData) {
+            const overlay = document.getElementById('livePopupOverlay');
+            if (!overlay) return;
+            const inputs = overlay.querySelectorAll('input[data-el-id]');
+
+            let name = '', phone = '', email = '';
+            inputs.forEach(inp => {
+                const ph = (inp.placeholder || '').toLowerCase();
+                const val = inp.value.trim();
+                if (!val) return;
+                if (ph.includes('tên') || ph.includes('name')) name = val;
+                else if (ph.includes('điện') || ph.includes('phone') || ph.includes('sđt')) phone = val;
+                else if (ph.includes('mail')) email = val;
+                else if (!name) name = val;
+            });
+
+            if (!phone && !email) {
+                alert('Vui lòng điền đầy đủ thông tin!');
+                return;
+            }
+
+            if (saveData) {
+                const key = phone || ('popup_' + Date.now());
+                db.ref('students/' + key).update({
+                    name: name || 'Khách từ Popup',
+                    phone: phone,
+                    email: email,
+                    source: 'Popup',
+                    date: new Date().toLocaleDateString('vi-VN'),
+                    time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
+                });
+            }
+
+            alert('Cảm ơn bạn đã đăng ký!');
+            closeLivePopup();
+        }
+
+        function loadBankInfo() {
+            db.ref('settings/bankInfo').on('value', (snapshot) => {
+                globalBankInfo = snapshot.val() || {};
+            });
+        }
+
+        function loadEventsFromFirebase() {
+            const container = document.getElementById('eventsListContainer');
+            db.ref('events').on('value', (snapshot) => {
+                const events = snapshot.val();
+                container.innerHTML = '';
+
+                if (events && Object.keys(events).length > 0) {
+                    Object.keys(events).forEach(key => {
+                const ev = events[key];
+                const btnText = ev.buttonText || 'ĐẶT VÉ NGAY';
+
+                // Trang khách hàng chỉ hiện 1 nút duy nhất: dùng link đăng ký web ngoài nếu có,
+                // không thì vào thẳng form nội bộ (tier=0). Link riêng theo từng loại vé để dán
+                // lên web ngoài thì lấy trong bảng "Vé sự kiện" ở trang quản trị.
+                const targetLink = ev.registerLink || `admin.html?event=${ev.id}&tier=0`;
+                const ticketButtonsHtml = `<button class="btn-event-ticket" onclick="window.location.href='${targetLink}'">${btnText}</button>`;
+
+                container.innerHTML += `
+                    <div class="event-card-full">
+                        ${ev.img ? `<img class="event-banner-img" src="${ev.img}">` : ''}
+                        <div class="event-body-content">
+                            <div class="event-date-text">📅 ${ev.date || 'SẮP DIỄN RA'}</div>
+                            <div class="event-title-text">${ev.title}</div>
+                            ${ev.desc ? `<div class="event-desc-text">${ev.desc}</div>` : ''}
+                            ${ticketButtonsHtml}
+                        </div>
+                    </div>
+                `;
+            });
+                } else {
+                    container.innerHTML = `
+                        <div class="event-card-full">
+                            <img class="event-banner-img" src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1280&q=80">
+                            <div class="event-body-content">
+                                <div class="event-date-text">📅 25 THÁNG 4, 2026</div>
+                                <div class="event-title-text">Workshop: Phun Xăm Thẩm Mỹ Nâng Cao cùng Master Quỳnh Giang</div>
+                                <button class="btn-event-ticket" onclick="alert('Đăng ký thành công!')">ĐẶT VÉ NGAY</button>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        function stopCurrentVideo() {
+            const mediaBox = document.getElementById('mediaPlayerBox');
+            if (mediaBox) mediaBox.innerHTML = '';
+        }
+
+        function showScreen(screenId) {
+            if (screenId !== 'orderCompleteScreen' && activeOrderWatcher) {
+                activeOrderWatcher.off();
+                activeOrderWatcher = null;
+            }
+
+            if (screenId !== 'courseDetailScreen' && activeLessonsListenerRef) {
+                activeLessonsListenerRef.off();
+                activeLessonsListenerRef = null;
+            }
+
+            if (screenId !== 'courseDetailScreen' && screenId !== 'checkoutScreen' && screenId !== 'orderCompleteScreen') stopCurrentVideo();
+
+            const screens = ['loginScreen', 'registerScreen', 'programScreen', 'forgotScreen', 'homeScreen', 'eventScreen', 'journalScreen', 'menuScreen', 'changePassScreen', 'courseDetailScreen', 'checkoutScreen', 'orderCompleteScreen'];
+            screens.forEach(s => {
+                const el = document.getElementById(s);
+                if (el) el.style.display = 'none';
+            });
+
+            const activeEl = document.getElementById(screenId);
+            if (activeEl) {
+                activeEl.style.display = (screenId === 'courseDetailScreen' || screenId === 'checkoutScreen' || screenId === 'orderCompleteScreen') ? 'flex' : 'block';
+            }
+            
+            localStorage.setItem('currentScreen', screenId);
+
+            const isUserLoggedIn = (screenId === 'homeScreen' || screenId === 'eventScreen' || screenId === 'journalScreen' || screenId === 'menuScreen' || screenId === 'changePassScreen' || screenId === 'courseDetailScreen' || screenId === 'checkoutScreen' || screenId === 'orderCompleteScreen');
+            
+            document.getElementById('bottomNav').style.display = isUserLoggedIn ? 'flex' : 'none';
+            document.getElementById('topRedHeader').style.display = isUserLoggedIn ? 'flex' : 'none';
+            document.getElementById('topBackBtn').style.display = (screenId === 'courseDetailScreen' || screenId === 'checkoutScreen' || screenId === 'orderCompleteScreen') ? 'block' : 'none';
+
+            if (screenId === 'programScreen' || screenId === 'homeScreen') loadCoursesFromFirebase();
+        }
+
+        function switchTabNav(screenId, headerTitle, navObjId) {
+            showScreen(screenId);
+            document.getElementById('topHeaderTitle').innerText = headerTitle;
+
+            localStorage.setItem('currentTitle', headerTitle);
+            localStorage.setItem('currentNavId', navObjId);
+
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            if(document.getElementById(navObjId)) {
+                document.getElementById(navObjId).classList.add('active');
+            }
+        }
+
+        // HÀM XỬ LÝ NÚT MŨI TÊN QUAY LẠI TRÊN THANH ĐỎ (#topBackBtn)
+        function goBackFromDetail() {
+            stopCurrentVideo();
+            const checkoutScreen = document.getElementById('checkoutScreen');
+            const orderCompleteScreen = document.getElementById('orderCompleteScreen');
+            const courseDetailScreen = document.getElementById('courseDetailScreen');
+
+            if ((checkoutScreen && checkoutScreen.style.display === 'flex') || (orderCompleteScreen && orderCompleteScreen.style.display === 'flex')) {
+                if (currentActiveCourseId) {
+                    openCourseDetail(currentActiveCourseId);
+                } else {
+                    switchTabNav('homeScreen', 'Chương trình học', 'navOnline');
+                }
+            } else if (courseDetailScreen && courseDetailScreen.style.display === 'flex') {
+                switchTabNav('homeScreen', 'Chương trình học', 'navOnline');
+            } else {
+                switchTabNav('homeScreen', 'Chương trình học', 'navOnline');
+            }
+        }
+
+        function openCourseDetail(courseId) {
+            const course = allCoursesData[courseId];
+            if (!course) return;
+
+            currentActiveCourseId = courseId;
+            firstLessonData = null;
+            activeLessonId = null;
+
+            resetMediaPlayer(course.img);
+            document.getElementById('detailCourseTitle').innerText = course.title;
+
+            showScreen('courseDetailScreen');
+            document.getElementById('topHeaderTitle').innerText = course.title;
+
+            loadLessonsFromFirebase(course);
+        }
+
+        function resetMediaPlayer(imgUrl) {
+            const mediaBox = document.getElementById('mediaPlayerBox');
+            mediaBox.innerHTML = `
+                <img class="detail-banner-img" id="detailBannerImg" src="${imgUrl || 'https://via.placeholder.com/1280x720'}">
+                <button class="btn-play-overlay" id="btnPlayOverlay" onclick="startFirstVideo()">Học ngay</button>
+            `;
+        }
+
+        /* Sắp xếp chương theo đúng thứ tự admin đã kéo-thả (trường 'order'),
+           khớp với logic sắp xếp bên trang quản trị. */
+        function getSortedChapterKeys(chapters) {
+            return Object.keys(chapters).sort((a, b) => {
+                const orderA = chapters[a].order !== undefined ? chapters[a].order : Number(a);
+                const orderB = chapters[b].order !== undefined ? chapters[b].order : Number(b);
+                return orderA - orderB;
+            });
+        }
+
+        function loadLessonsFromFirebase(course) {
+            const container = document.getElementById('lessonsContainer');
+            container.innerHTML = "Đang tải danh sách bài học...";
+
+            /* Gỡ listener cũ trước khi gắn cái mới — tránh chồng nhiều listener theo thời gian
+               (nguyên nhân chính khiến app càng dùng càng chậm/giật). */
+            if (activeLessonsListenerRef) {
+                activeLessonsListenerRef.off();
+                activeLessonsListenerRef = null;
+            }
+
+            const progressPromise = currentUserPhone
+                ? new Promise((resolve) => {
+                    db.ref('students/' + currentUserPhone + '/progress/' + course.id).once('value', (snap) => resolve(snap.val() || {}));
+                  })
+                : Promise.resolve({});
+
+            progressPromise.then((progress) => {
+                currentCourseProgress = progress;
+
+                const lessonsRef = db.ref('courses/' + course.id + '/lessonsList');
+                activeLessonsListenerRef = lessonsRef;
+
+                lessonsRef.on('value', (snapshot) => {
+                    const chapters = snapshot.val();
+
+                    const isMember = (currentUserData.isMember === true || currentUserData.memberType === 'MEMBER');
+                    let enrolledArr = currentUserData.enrolledCourses || [];
+                    if (typeof enrolledArr === 'string') enrolledArr = [enrolledArr];
+
+                    const hasPurchasedCourse = isMember || enrolledArr.includes(course.title);
+                    const dripType = course.dripType || 'none';
+
+                    /* Thứ tự bài học hiển thị — dùng để tự động lấy "bài ngay trước" làm điều kiện tiên quyết
+                       khi bài học không được đặt điều kiện tiên quyết thủ công. */
+                    const orderedLessonIds = [];
+                    if (chapters) {
+                        getSortedChapterKeys(chapters).forEach(chapKey => {
+                            const chapter = chapters[chapKey];
+                            if (chapter.subLessons) {
+                                Object.keys(chapter.subLessons).forEach(subKey => {
+                                    orderedLessonIds.push(chapter.subLessons[subKey].id);
+                                });
+                            }
+                        });
+                    }
+
+                    let html = '';
+
+                    if (chapters && Object.keys(chapters).length > 0) {
+                        getSortedChapterKeys(chapters).forEach(chapKey => {
+                            const chapter = chapters[chapKey];
+
+                            html += `<div class="chapter-group-title">📂 ${chapter.title}</div>`;
+
+                            if (chapter.subLessons && Object.keys(chapter.subLessons).length > 0) {
+                                Object.keys(chapter.subLessons).forEach(subKey => {
+                                    const sub = chapter.subLessons[subKey];
+                                    const isFree = sub.isFree === true;
+                                    const fullLessonTitle = sub.title;
+
+                                    let prereqId = '';
+                                    if (dripType === 'prerequisite') {
+                                        const idx = orderedLessonIds.indexOf(sub.id);
+                                        if (idx > 0) prereqId = orderedLessonIds[idx - 1];
+                                    }
+                                    const isPrereqLocked = (dripType === 'prerequisite') && !!prereqId && currentCourseProgress[prereqId] !== true;
+                                    const canView = (isFree || hasPurchasedCourse) && !isPrereqLocked;
+
+                                    if (!firstLessonData) {
+                                        firstLessonData = {
+                                            id: sub.id,
+                                            title: fullLessonTitle,
+                                            videoUrl: sub.videoUrl || '',
+                                            isFree: isFree,
+                                            isPrereqLocked: isPrereqLocked
+                                        };
+                                    }
+
+                                    const isActive = activeLessonId === sub.id;
+
+                                    let badgeHtml;
+                                    if (isPrereqLocked) badgeHtml = '<span class="badge-lock">🔒 Cần học bài trước</span>';
+                                    else if (isFree) badgeHtml = '<span class="badge-free">Free</span>';
+                                    else if (hasPurchasedCourse) badgeHtml = '<span class="badge-purchased">Đã mua</span>';
+                                    else badgeHtml = '<span class="badge-lock">🔒 Khóa</span>';
+
+                                    html += `
+                                        <div class="lesson-item-card ${isActive ? 'active' : ''}" id="lessonCard_${sub.id}" onclick="playLesson('${sub.id}', '${fullLessonTitle.replace(/'/g, "\\'")}', '${sub.videoUrl || ''}', ${isFree}, ${hasPurchasedCourse}, ${isPrereqLocked})">
+                                            <div class="lesson-left-wrapper">
+                                                <div class="lesson-thumb-box">
+                                                    <img class="lesson-thumb-img" src="${sub.img || course.img || 'https://via.placeholder.com/1280x720'}" loading="lazy">
+                                                    <div class="lesson-time-badge">${sub.time || '1:01'}</div>
+                                                </div>
+                                                <div class="lesson-title-text">${fullLessonTitle}</div>
+                                            </div>
+                                            <div>${badgeHtml}</div>
+                                        </div>
+                                    `;
+                                });
+                            } else {
+                                html += `<p style="font-size:12px; color:#888; padding-left:12px; margin-bottom:12px;">(Chưa có bài học trong chương này)</p>`;
+                            }
+                        });
+                    } else {
+                        html = "<p style='text-align:center; color:#999; padding:20px;'>Khóa học này chưa có bài học nào.</p>";
+                    }
+
+                    container.innerHTML = html;
+                });
+            });
+        }
+
+        function startFirstVideo() {
+            if (firstLessonData) {
+                const course = allCoursesData[currentActiveCourseId] || {};
+                const isMember = (currentUserData.isMember === true || currentUserData.memberType === 'MEMBER');
+                let enrolledArr = currentUserData.enrolledCourses || [];
+                if (typeof enrolledArr === 'string') enrolledArr = [enrolledArr];
+                
+                const hasPurchasedCourse = isMember || enrolledArr.includes(course.title);
+
+                playLesson(firstLessonData.id, firstLessonData.title, firstLessonData.videoUrl, firstLessonData.isFree, hasPurchasedCourse, firstLessonData.isPrereqLocked);
+            } else {
+                alert("Chưa có video cho khóa học này!");
+            }
+        }
+
+        function playLesson(lessonId, lessonTitle, videoUrl, isFree, hasPurchasedCourse, isPrereqLocked, autoAdvanced) {
+            activeLessonId = lessonId;
+            document.getElementById('detailCourseTitle').innerText = lessonTitle;
+
+            document.querySelectorAll('.lesson-item-card').forEach(el => el.classList.remove('active'));
+            const activeCard = document.getElementById('lessonCard_' + lessonId);
+            if (activeCard) activeCard.classList.add('active');
+
+            const mediaBox = document.getElementById('mediaPlayerBox');
+            const canView = (isFree || hasPurchasedCourse) && !isPrereqLocked;
+
+            if (canView) {
+                if (!videoUrl) {
+                    alert("Bài học này chưa đính kèm Video!");
+                    return;
+                }
+
+                /* Khi tự động chuyển sang video kế tiếp (không phải người dùng bấm trực tiếp),
+                   trình duyệt (đặc biệt Safari/iOS) thường chặn tự phát có tiếng. Phát tạm ở chế độ
+                   tắt tiếng để chắc chắn video luôn tự chạy — người xem chỉ cần bấm loa trên trình phát để bật lại. */
+                const startMuted = autoAdvanced === true;
+
+                let embedUrl = videoUrl;
+                let videoPlatform = 'other';
+                if (videoUrl.includes("vimeo.com")) {
+                    videoPlatform = 'vimeo';
+                    const vimeoMatch = videoUrl.match(/vimeo\.com\/(?:video\/)?([0-9]+)/);
+                    if (vimeoMatch && vimeoMatch[1]) {
+                        embedUrl = `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1&playsinline=1&muted=${startMuted ? 1 : 0}&title=0&byline=0&portrait=0`;
+                    }
+                } else if (videoUrl.includes("youtube.com") || videoUrl.includes("youtu.be")) {
+                    videoPlatform = 'youtube';
+                    const ytMatch = videoUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([\w-]{11})/);
+                    if (ytMatch && ytMatch[1]) {
+                        embedUrl = `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&playsinline=1&enablejsapi=1&mute=${startMuted ? 1 : 0}`;
+                    }
+                }
+
+                mediaBox.innerHTML = `<iframe class="video-player-iframe" id="lessonVideoIframe" src="${embedUrl}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+                renderLessonCompleteButton(lessonId, true);
+                renderVideoSpeedControl();
+                attachVideoEndedTracking(videoPlatform, lessonId);
+            } else if (isPrereqLocked) {
+                const course = allCoursesData[currentActiveCourseId] || {};
+
+                mediaBox.innerHTML = `
+                    <img class="detail-banner-img" src="${course.img || 'https://via.placeholder.com/1280x720'}">
+                    <div class="paywall-overlay">
+                        <div class="paywall-title">🔒 Cần hoàn thành bài học trước</div>
+                        <div class="paywall-desc">Bạn cần hoàn thành bài học điều kiện tiên quyết trước khi mở bài này.</div>
+                    </div>
+                `;
+                renderLessonCompleteButton(lessonId, false);
+                renderVideoSpeedControl();
+            } else {
+                const course = allCoursesData[currentActiveCourseId] || {};
+                const priceText = course.price || '986.000 đ';
+
+                mediaBox.innerHTML = `
+                    <img class="detail-banner-img" src="${course.img || 'https://via.placeholder.com/1280x720'}">
+                    <div class="paywall-overlay">
+                        <div class="paywall-title">🔒 Bài học có phí</div>
+                        <div class="paywall-desc">${course.title || 'Khóa học chuyên sâu'}</div>
+                        <div class="paywall-price">${priceText}</div>
+                        <button class="btn-upgrade-paywall" onclick="openCheckoutScreen()">NÂNG CẤP NGAY</button>
+                    </div>
+                `;
+                renderLessonCompleteButton(lessonId, false);
+                renderVideoSpeedControl();
+            }
+        }
+
+        /* Trạng thái hoàn thành bài học — TỰ ĐỘNG đánh dấu khi xem hết video, không cần bấm tay */
+        function renderLessonCompleteButton(lessonId, canView) {
+            const box = document.getElementById('lessonCompleteBox');
+            if (!box) return;
+            if (!canView || !currentUserPhone) { box.innerHTML = ''; return; }
+
+            const isDone = currentCourseProgress[lessonId] === true;
+            box.innerHTML = isDone
+                ? `<div style="display:flex; align-items:center; gap:6px; color:#16a34a; font-weight:700; font-size:13px; padding: 2px 16px 12px;">✔ Đã hoàn thành bài học</div>`
+                : `<div style="display:flex; align-items:center; gap:6px; color:#9ca3af; font-weight:600; font-size:12px; padding: 2px 16px 12px;">⏳ Xem hết video để tự động đánh dấu hoàn thành</div>`;
+        }
+
+        /* ===== TỰ ĐỘNG PHÁT HIỆN XEM HẾT VIDEO (YouTube / Vimeo) + TỐC ĐỘ PHÁT ===== */
+        let ytPlayerInstance = null;
+        let vimeoPlayerInstance = null;
+        let currentPlaybackRate = 1;
+
+        function renderVideoSpeedControl() {
+            const box = document.getElementById('videoSpeedControl');
+            if (!box) return;
+            const iframe = document.getElementById('lessonVideoIframe');
+            if (!iframe) { box.innerHTML = ''; return; }
+
+            const rates = [0.5, 0.75, 1, 1.25, 1.5, 2];
+            box.innerHTML = `
+                <div style="display:flex; align-items:center; gap:6px; padding:8px 16px 0; flex-wrap:wrap;">
+                    <span style="font-size:11px; color:#6b7280; font-weight:600;">Tốc độ:</span>
+                    ${rates.map(r => `<button onclick="setVideoPlaybackRate(${r})" style="border:1px solid ${r === currentPlaybackRate ? '#FF0033' : '#e2e2e2'}; background:${r === currentPlaybackRate ? '#FF0033' : '#fff'}; color:${r === currentPlaybackRate ? '#fff' : '#374151'}; font-size:11px; font-weight:700; padding:4px 9px; border-radius:6px; cursor:pointer;">${r}x</button>`).join('')}
+                </div>
+            `;
+        }
+
+        function setVideoPlaybackRate(rate) {
+            currentPlaybackRate = rate;
+            if (ytPlayerInstance && typeof ytPlayerInstance.setPlaybackRate === 'function') {
+                try { ytPlayerInstance.setPlaybackRate(rate); } catch (e) {}
+            }
+            if (vimeoPlayerInstance && typeof vimeoPlayerInstance.setPlaybackRate === 'function') {
+                vimeoPlayerInstance.setPlaybackRate(rate).catch(() => {});
+            }
+            renderVideoSpeedControl();
+        }
+
+        function ensureYouTubeApiLoaded(callback) {
+            if (window.YT && window.YT.Player) { callback(); return; }
+            const prevReady = window.onYouTubeIframeAPIReady;
+            window.onYouTubeIframeAPIReady = function() {
+                if (typeof prevReady === 'function') prevReady();
+                callback();
+            };
+            if (!document.getElementById('youtubeApiScript')) {
+                const tag = document.createElement('script');
+                tag.id = 'youtubeApiScript';
+                tag.src = 'https://www.youtube.com/iframe_api';
+                document.head.appendChild(tag);
+            }
+        }
+
+        function ensureVimeoApiLoaded(callback) {
+            if (window.Vimeo && window.Vimeo.Player) { callback(); return; }
+            const existing = document.getElementById('vimeoApiScript');
+            if (existing) {
+                existing.addEventListener('load', callback);
+                return;
+            }
+            const tag = document.createElement('script');
+            tag.id = 'vimeoApiScript';
+            tag.src = 'https://player.vimeo.com/api/player.js';
+            tag.onload = callback;
+            document.head.appendChild(tag);
+        }
+
+        function attachVideoEndedTracking(platform, lessonId) {
+            if (platform === 'youtube') {
+                ensureYouTubeApiLoaded(() => {
+                    const iframe = document.getElementById('lessonVideoIframe');
+                    if (!iframe) return;
+                    try {
+                        if (ytPlayerInstance) { ytPlayerInstance.destroy(); ytPlayerInstance = null; }
+                        ytPlayerInstance = new YT.Player('lessonVideoIframe', {
+                            events: {
+                                onReady: (event) => {
+                                    try { event.target.setPlaybackRate(currentPlaybackRate); } catch (e) {}
+                                },
+                                onStateChange: (event) => {
+                                    if (event.data === YT.PlayerState.ENDED) {
+                                        markLessonComplete(lessonId);
+                                    }
+                                }
+                            }
+                        });
+                    } catch (e) { console.log('Không thể theo dõi video YouTube:', e); }
+                });
+            } else if (platform === 'vimeo') {
+                ensureVimeoApiLoaded(() => {
+                    const iframe = document.getElementById('lessonVideoIframe');
+                    if (!iframe) return;
+                    try {
+                        if (vimeoPlayerInstance) { vimeoPlayerInstance.unload().catch(() => {}); vimeoPlayerInstance = null; }
+                        vimeoPlayerInstance = new Vimeo.Player(iframe);
+                        vimeoPlayerInstance.setPlaybackRate(currentPlaybackRate).catch(() => {});
+                        vimeoPlayerInstance.on('ended', () => {
+                            markLessonComplete(lessonId);
+                        });
+                    } catch (e) { console.log('Không thể theo dõi video Vimeo:', e); }
+                });
+            }
+        }
+
+        function markLessonComplete(lessonId) {
+            if (!currentUserPhone || !currentActiveCourseId) return;
+            if (currentCourseProgress[lessonId] === true) return;
+            const courseId = currentActiveCourseId;
+            db.ref('students/' + currentUserPhone + '/progress/' + courseId + '/' + lessonId).set(true, () => {
+                currentCourseProgress[lessonId] = true;
+                renderLessonCompleteButton(lessonId, true);
+
+                const course = allCoursesData[courseId];
+                if (course) {
+                    loadLessonsFromFirebase(course);
+                    playNextLessonAfter(course, lessonId);
+                }
+            });
+        }
+
+        /* Xem hết 1 bài -> tự động chuyển sang bài tiếp theo (nếu có và đang mở) */
+        function playNextLessonAfter(course, lessonId) {
+            db.ref('courses/' + course.id + '/lessonsList').once('value', (snapshot) => {
+                const chapters = snapshot.val();
+                if (!chapters) return;
+
+                const flatLessons = [];
+                getSortedChapterKeys(chapters).forEach(chapKey => {
+                    const chapter = chapters[chapKey];
+                    if (chapter.subLessons) {
+                        Object.keys(chapter.subLessons).forEach(subKey => {
+                            flatLessons.push(chapter.subLessons[subKey]);
+                        });
+                    }
+                });
+
+                const idx = flatLessons.findIndex(l => String(l.id) === String(lessonId));
+                if (idx === -1 || idx === flatLessons.length - 1) return;
+
+                const nextLesson = flatLessons[idx + 1];
+
+                const isMember = (currentUserData.isMember === true || currentUserData.memberType === 'MEMBER');
+                let enrolledArr = currentUserData.enrolledCourses || [];
+                if (typeof enrolledArr === 'string') enrolledArr = [enrolledArr];
+                const hasPurchasedCourse = isMember || enrolledArr.includes(course.title);
+
+                const isFree = nextLesson.isFree === true;
+                if (!isFree && !hasPurchasedCourse) return;
+
+                if (currentActiveCourseId !== course.id) return;
+
+                setTimeout(() => {
+                    if (currentActiveCourseId !== course.id) return;
+                    playLesson(nextLesson.id, nextLesson.title, nextLesson.videoUrl || '', isFree, hasPurchasedCourse, false, true);
+                }, 500);
+            });
+        }
+
+        function openCheckoutScreen() {
+            const course = allCoursesData[currentActiveCourseId] || {};
+            const courseName = course.title || 'Khóa học';
+            const priceText = course.price || '986.000 đ';
+
+            if (currentUserData.name) document.getElementById('checkoutName').value = currentUserData.name;
+            if (currentUserData.phone) document.getElementById('checkoutPhone').value = currentUserData.phone;
+            if (currentUserData.email) document.getElementById('checkoutEmail').value = currentUserData.email;
+
+            const tbody = document.getElementById('checkoutTableBody');
+            tbody.innerHTML = `
+                <tr>
+                    <td><b>${courseName}</b> × 1</td>
+                    <td style="text-align: right; font-weight: 700;">${priceText}</td>
+                </tr>
+                <tr>
+                    <td>Tạm tính</td>
+                    <td style="text-align: right;">${priceText}</td>
+                </tr>
+                <tr>
+                    <td><b>Tổng</b></td>
+                    <td style="text-align: right; font-weight: 800; color: #FF0033;">${priceText}</td>
+                </tr>
+            `;
+
+            showScreen('checkoutScreen');
+            document.getElementById('topHeaderTitle').innerText = 'Thanh toán đơn hàng';
+        }
+
+        function handlePlaceOrder() {
+            if (!currentUserPhone || !currentActiveCourseId) {
+                alert("Vui lòng đăng nhập lại!");
+                return;
+            }
+
+            if (globalBankInfo.enabled === false) {
+                alert("Cổng thanh toán chuyển khoản hiện tạm thời không khả dụng. Vui lòng thử lại sau hoặc liên hệ để được hỗ trợ!");
+                return;
+            }
+
+            const name = document.getElementById('checkoutName').value.trim();
+            const phone = document.getElementById('checkoutPhone').value.trim();
+            const email = document.getElementById('checkoutEmail').value.trim();
+
+            if (!name || !phone || !email) {
+                alert("Vui lòng nhập đầy đủ Họ tên, Số điện thoại và Email!");
+                return;
+            }
+
+            const course = allCoursesData[currentActiveCourseId];
+            openOrderCompleteScreen(course);
+        }
+
+        let activeOrderWatcher = null;
+
+        function openOrderCompleteScreen(course) {
+            const priceText = course.price || '986.000 đ';
+            const numericPrice = priceText.replace(/[^\d]/g, '') || '986000';
+            const orderCode = 'DH' + Math.floor(1000 + Math.random() * 9000);
+            const courseName = course.title || 'Khóa học';
+
+            const bankName = globalBankInfo.bankName || 'MB';
+            const accountNo = globalBankInfo.accountNo || '0765232368';
+            const ownerName = globalBankInfo.ownerName || 'LE THI GIANG';
+
+            const qrUrl = `https://img.vietqr.io/image/${bankName}-${accountNo}-compact2.png?amount=${numericPrice}&addInfo=${orderCode}&accountName=${encodeURIComponent(ownerName)}`;
+
+            document.getElementById('completeQrImg').src = qrUrl;
+            document.getElementById('compBankName').innerText = bankName + 'Bank';
+            document.getElementById('compOwnerName').innerText = ownerName;
+            document.getElementById('compAccountNo').innerText = accountNo;
+            document.getElementById('compAmount').innerText = priceText;
+            document.getElementById('compSyntax').innerText = orderCode;
+            document.getElementById('compSyntaxNote').innerText = orderCode;
+
+            const statusEl = document.getElementById('orderStatusText');
+            statusEl.innerText = 'Trạng thái: Chờ thanh toán ⏳';
+            statusEl.style.color = '#15803d';
+
+            const completeTbody = document.getElementById('completeTableBody');
+            completeTbody.innerHTML = `
+                <tr>
+                    <td><b>${courseName}</b> × 1</td>
+                    <td style="text-align: right; font-weight: 700;">${priceText}</td>
+                </tr>
+                <tr>
+                    <td><b>Tổng số phụ</b></td>
+                    <td style="text-align: right; font-weight: 800; color: #111;">${priceText}</td>
+                </tr>
+            `;
+
+            /* Lưu đơn hàng thật vào Firebase để admin xem/xác nhận, và để webhook ngân hàng
+               (SePay) tự động đối chiếu theo mã nội dung chuyển khoản. */
+            const orderData = {
+                orderCode: orderCode,
+                type: 'course',
+                phone: currentUserPhone,
+                name: currentUserData.name || '',
+                courseId: course.id,
+                courseTitle: courseName,
+                price: priceText,
+                amount: parseInt(numericPrice),
+                paid: false,
+                date: new Date().toLocaleDateString('vi-VN'),
+                time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
+            };
+            db.ref('orders/' + orderCode).set(orderData);
+
+            /* Theo dõi realtime: khi SePay/admin xác nhận thanh toán (paid = true),
+               tự động ghi danh khóa học và quay lại trang khóa học đã mua. */
+            if (activeOrderWatcher) activeOrderWatcher.off();
+            const orderRef = db.ref('orders/' + orderCode);
+            activeOrderWatcher = orderRef;
+            orderRef.on('value', (snap) => {
+                const order = snap.val();
+                if (order && order.paid === true) {
+                    orderRef.off();
+                    activeOrderWatcher = null;
+                    handleCourseOrderPaid(order);
+                }
+            });
+
+            showScreen('orderCompleteScreen');
+            document.getElementById('topHeaderTitle').innerText = 'Đơn hàng hoàn tất';
+        }
+
+        /* So sánh cấp thành viên, luôn giữ cấp cao hơn (không hạ cấp học viên đã là MEMBER) */
+        function pickHigherMemberType(currentType, courseTag) {
+            const rank = { 'Miễn phí': 0, 'Cơ bản': 1, 'MEMBER': 2 };
+            const current = rank[currentType] !== undefined ? currentType : 'Miễn phí';
+            const fromCourse = rank[courseTag] !== undefined ? courseTag : 'Cơ bản';
+            return rank[fromCourse] > rank[current] ? fromCourse : current;
+        }
+
+        function handleCourseOrderPaid(order) {
+            const statusEl = document.getElementById('orderStatusText');
+            if (statusEl) {
+                statusEl.innerText = 'Trạng thái: Đã thanh toán ✅ Đang mở khóa học...';
+                statusEl.style.color = '#16a34a';
+            }
+
+            db.ref('students/' + order.phone).once('value', (snap) => {
+                const student = snap.val() || {};
+                let enrolledArr = student.enrolledCourses || [];
+                if (typeof enrolledArr === 'string') enrolledArr = [enrolledArr];
+                enrolledArr = enrolledArr.filter(c => c !== 'Chưa chọn');
+                if (!enrolledArr.includes(order.courseTitle)) enrolledArr.push(order.courseTitle);
+
+                const course = allCoursesData[order.courseId] || {};
+                const newMemberType = pickHigherMemberType(student.memberType, course.tag);
+
+                db.ref('students/' + order.phone).update({
+                    enrolledCourses: enrolledArr,
+                    memberType: newMemberType
+                }, () => {
+                    if (currentUserData) currentUserData.enrolledCourses = enrolledArr;
+                    setTimeout(() => {
+                        const course = allCoursesData[order.courseId];
+                        if (course) {
+                            openCourseDetail(order.courseId);
+                        } else {
+                            switchTabNav('homeScreen', 'Chương trình học', 'navOnline');
+                        }
+                    }, 1200);
+                });
+            });
+        }
+
+        function copyText(elementId) {
+            const text = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                alert("Đã sao chép: " + text);
+            });
+        }
+
+        function switchDetailTab(tabName) {
+            document.getElementById('tabLessons').classList.toggle('active', tabName === 'lessons');
+            document.getElementById('tabContent').classList.toggle('active', tabName === 'content');
+            document.getElementById('tabDocs').classList.toggle('active', tabName === 'docs');
+
+            const container = document.getElementById('detailTabContent');
+            if (tabName === 'content') {
+                container.innerHTML = "<div style='padding:20px; background:#fff; border-radius:12px; font-size:14px; color:#555;'>Nội dung chi tiết về chương trình đào tạo chuyên sâu.</div>";
+            } else if (tabName === 'docs') {
+                container.innerHTML = "<div style='padding:20px; background:#fff; border-radius:12px; font-size:14px; color:#555;'>Tài liệu đính kèm dạng PDF/Hình ảnh của khóa học.</div>";
+            } else {
+                container.innerHTML = '<div id="lessonsContainer"></div>';
+                if (currentActiveCourseId) loadLessonsFromFirebase(allCoursesData[currentActiveCourseId]);
+            }
+        }
+
+        /* Ghép mã vùng quốc gia + số điện thoại. Việt Nam (+84) giữ nguyên số gốc
+           để không ảnh hưởng các tài khoản đã đăng ký từ trước. */
+        function buildFullPhone(dialCode, localNumber) {
+            const digits = (localNumber || '').replace(/\D/g, '');
+            if (dialCode === '+84') return digits;
+            return dialCode + digits;
+        }
+
+        /* Danh sách mã vùng quốc gia, chia theo khu vực */
+        const DIAL_CODE_GROUPS = {
+            'Châu Á': [
+                ['+84', '🇻🇳'], ['+86', '🇨🇳'], ['+852', '🇭🇰'], ['+853', '🇲🇴'], ['+886', '🇹🇼'],
+                ['+81', '🇯🇵'], ['+82', '🇰🇷'], ['+850', '🇰🇵'], ['+976', '🇲🇳'],
+                ['+66', '🇹🇭'], ['+65', '🇸🇬'], ['+60', '🇲🇾'], ['+62', '🇮🇩'], ['+63', '🇵🇭'],
+                ['+855', '🇰🇭'], ['+856', '🇱🇦'], ['+95', '🇲🇲'], ['+673', '🇧🇳'],
+                ['+91', '🇮🇳'], ['+92', '🇵🇰'], ['+880', '🇧🇩'], ['+94', '🇱🇰'], ['+977', '🇳🇵'],
+                ['+998', '🇺🇿'], ['+7', '🇰🇿']
+            ],
+            'Trung Đông': [
+                ['+971', '🇦🇪'], ['+966', '🇸🇦'], ['+974', '🇶🇦'], ['+965', '🇰🇼'], ['+973', '🇧🇭'],
+                ['+968', '🇴🇲'], ['+972', '🇮🇱'], ['+90', '🇹🇷'], ['+98', '🇮🇷'], ['+964', '🇮🇶']
+            ],
+            'Châu Âu': [
+                ['+44', '🇬🇧'], ['+33', '🇫🇷'], ['+49', '🇩🇪'], ['+39', '🇮🇹'], ['+34', '🇪🇸'],
+                ['+351', '🇵🇹'], ['+31', '🇳🇱'], ['+32', '🇧🇪'], ['+41', '🇨🇭'], ['+43', '🇦🇹'],
+                ['+46', '🇸🇪'], ['+47', '🇳🇴'], ['+45', '🇩🇰'], ['+358', '🇫🇮'], ['+48', '🇵🇱'],
+                ['+420', '🇨🇿'], ['+36', '🇭🇺'], ['+30', '🇬🇷'], ['+353', '🇮🇪'], ['+40', '🇷🇴'],
+                ['+380', '🇺🇦'], ['+7', '🇷🇺']
+            ],
+            'Châu Mỹ': [
+                ['+1', '🇺🇸'], ['+52', '🇲🇽'], ['+55', '🇧🇷'], ['+54', '🇦🇷'], ['+56', '🇨🇱'],
+                ['+57', '🇨🇴'], ['+51', '🇵🇪'], ['+58', '🇻🇪']
+            ],
+            'Châu Đại Dương': [
+                ['+61', '🇦🇺'], ['+64', '🇳🇿']
+            ],
+            'Châu Phi': [
+                ['+27', '🇿🇦'], ['+20', '🇪🇬'], ['+234', '🇳🇬'], ['+254', '🇰🇪'], ['+212', '🇲🇦']
+            ]
+        };
+
+        function populateDialCodeSelects() {
+            const html = Object.keys(DIAL_CODE_GROUPS).map(groupName => {
+                const opts = DIAL_CODE_GROUPS[groupName].map(([code, flag]) =>
+                    `<option value="${code}" ${code === '+84' && groupName === 'Châu Á' ? 'selected' : ''}>${flag} ${code}</option>`
+                ).join('');
+                return `<optgroup label="${groupName}">${opts}</optgroup>`;
+            }).join('');
+            document.querySelectorAll('.phone-dial-select').forEach(sel => { sel.innerHTML = html; });
+        }
+        populateDialCodeSelects();
+
+        /* Icon con mắt hiện/ẩn mật khẩu (SVG) */
+        const ICON_EYE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+        const ICON_EYE_OFF = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0112 20c-7 0-11-8-11-8a21.8 21.8 0 015.06-6.06M9.9 4.24A10.94 10.94 0 0112 4c7 0 11 8 11 8a21.77 21.77 0 01-2.16 3.19M14.12 14.12a3 3 0 11-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>';
+
+        function initPasswordEyeIcons() {
+            document.querySelectorAll('.input-eye-toggle').forEach(el => { el.innerHTML = ICON_EYE; });
+        }
+        initPasswordEyeIcons();
+
+        function togglePasswordVisibility(inputId, iconEl) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                iconEl.innerHTML = ICON_EYE_OFF;
+            } else {
+                input.type = 'password';
+                iconEl.innerHTML = ICON_EYE;
+            }
+        }
+
+        function handleRegister() {
+            const name = document.getElementById('regName').value.trim();
+            const dialCode = document.getElementById('regPhoneDialCode').value;
+            const rawPhone = document.getElementById('regPhone').value.trim();
+            const phone = buildFullPhone(dialCode, rawPhone);
+            const email = document.getElementById('regEmail').value.trim();
+            const pass = document.getElementById('regPassword').value.trim();
+            const passConfirm = document.getElementById('regPasswordConfirm').value.trim();
+
+            if (!name || !rawPhone || !pass || !passConfirm) {
+                showError('errorMessageReg', "Vui lòng nhập đầy đủ thông tin!");
+                return;
+            }
+
+            if (pass !== passConfirm) {
+                showError('errorMessageReg', "Mật khẩu xác nhận không trùng khớp!");
+                return;
+            }
+
+            db.ref('students/' + phone).once('value', (snapshot) => {
+                if (snapshot.exists()) {
+                    showError('errorMessageReg', "Số điện thoại này đã được đăng ký!");
+                } else {
+                    const now = new Date();
+                    const dateStr = now.toLocaleDateString('vi-VN');
+                    const timeStr = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+
+                    const studentData = {
+                        id: Date.now(),
+                        name: name,
+                        phone: phone,
+                        email: email || `${phone}@gmail.com`,
+                        pass: pass,
+                        isMember: false,
+                        memberType: 'Miễn phí',
+                        enrolledCourses: ['Chưa chọn'],
+                        date: dateStr,
+                        time: timeStr
+                    };
+
+                    db.ref('students/' + phone).set(studentData, (error) => {
+                        if (error) {
+                            showError('errorMessageReg', "Lỗi kết nối máy chủ!");
+                        } else {
+                            showScreen('loginScreen');
+                            const successBox = document.getElementById('successMessageLogin');
+                            successBox.innerText = "Đăng ký thành công! Vui lòng đăng nhập.";
+                            successBox.style.display = 'block';
+                        }
+                    });
+                }
+            });
+        }
+
+        function handleLogin() {
+            const dialCode = document.getElementById('phoneDialCode').value;
+            const rawPhone = document.getElementById('phoneInput').value.trim();
+            const phone = buildFullPhone(dialCode, rawPhone);
+            const pass = document.getElementById('passwordInput').value.trim();
+
+            if (!rawPhone || !pass) {
+                showError('errorMessageLogin', "Vui lòng nhập SĐT và Mật khẩu!");
+                return;
+            }
+
+            if (phone === "0900000000" && pass === "admin123") {
+                window.location.href = "admin.html";
+                return;
+            }
+
+            db.ref('students/' + phone).once('value', (snapshot) => {
+                if (snapshot.exists()) {
+                    const user = snapshot.val();
+                    if (user.disabled === true) {
+                        showError('errorMessageLogin', "Tài khoản của bạn đã bị vô hiệu hóa. Vui lòng liên hệ quản trị viên!");
+                        return;
+                    }
+                    if (user.pass === pass) {
+                        currentUserPhone = phone;
+                        localStorage.setItem('loggedInPhone', phone);
+
+                        listenUserData(phone);
+                        switchTabNav('eventScreen', 'Sự kiện', 'navEvent');
+                    } else {
+                        showError('errorMessageLogin', "Mật khẩu không chính xác!");
+                    }
+                } else {
+                    showError('errorMessageLogin', "Số điện thoại này chưa được đăng ký!");
+                }
+            });
+        }
+
+        function handleChangePassword() {
+            const newPass = document.getElementById('newPasswordInput').value.trim();
+            const confirmPass = document.getElementById('confirmPasswordInput').value.trim();
+
+            const errBox = document.getElementById('errorMessageChangePass');
+            const successBox = document.getElementById('successMessageChangePass');
+            errBox.style.display = 'none';
+            successBox.style.display = 'none';
+
+            if (!newPass || !confirmPass) {
+                errBox.innerText = "Vui lòng nhập đầy đủ mật khẩu mới!";
+                errBox.style.display = 'block';
+                return;
+            }
+
+            if (newPass !== confirmPass) {
+                errBox.innerText = "Mật khẩu xác nhận không trùng khớp!";
+                errBox.style.display = 'block';
+                return;
+            }
+
+            db.ref('students/' + currentUserPhone + '/pass').set(newPass, (error) => {
+                if (error) {
+                    errBox.innerText = "Lỗi khi cập nhật mật khẩu!";
+                    errBox.style.display = 'block';
+                } else {
+                    successBox.innerText = "Cập nhật mật khẩu thành công!";
+                    successBox.style.display = 'block';
+                    document.getElementById('newPasswordInput').value = '';
+                    document.getElementById('confirmPasswordInput').value = '';
+                }
+            });
+        }
+
+        function listenUserData(phone) {
+            db.ref('students/' + phone).on('value', (snapshot) => {
+                if (snapshot.exists()) {
+                    currentUserData = snapshot.val();
+                    document.getElementById('profileName').innerText = currentUserData.name;
+                    document.getElementById('profileEmailDisplay').innerText = currentUserData.email || `${currentUserData.phone}@gmail.com`;
+                    document.getElementById('profilePhoneFull').innerText = currentUserData.phone;
+
+                    const memberTag = document.getElementById('memberTag');
+                    const guestTag = document.getElementById('guestTag');
+                    const crownBadge = document.getElementById('crownBadge');
+
+                    if (currentUserData.isMember === true || currentUserData.memberType === 'MEMBER') {
+                        memberTag.style.display = 'inline-flex';
+                        guestTag.style.display = 'none';
+                        crownBadge.style.display = 'flex';
+                    } else {
+                        memberTag.style.display = 'none';
+                        guestTag.style.display = 'inline-block';
+                        crownBadge.style.display = 'none';
+                    }
+
+                    const avatarBox = document.getElementById('avatarBox');
+                    if (currentUserData.avatarUrl) {
+                        avatarBox.innerHTML = `<img src="${currentUserData.avatarUrl}">`;
+                    } else {
+                        avatarBox.innerText = currentUserData.name.charAt(0).toUpperCase();
+                    }
+                }
+            });
+        }
+
+        function uploadAvatar(e) {
+            const file = e.target.files[0];
+            if (!file || !currentUserPhone) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const base64Image = event.target.result;
+                document.getElementById('avatarBox').innerHTML = `<img src="${base64Image}">`;
+                db.ref('students/' + currentUserPhone + '/avatarUrl').set(base64Image);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleLogout() {
+            currentUserPhone = null;
+            localStorage.clear();
+            showScreen('loginScreen');
+        }
+
+        function loadCoursesFromFirebase() {
+            db.ref('courses').on('value', (snapshot) => {
+                const courses = snapshot.val();
+                allCoursesData = courses || {};
+                renderCourses(allCoursesData);
+            });
+        }
+
+        function renderCourses(coursesObj) {
+            const pubList = document.getElementById('publicCourseList');
+            const userList = document.getElementById('userCourseList');
+            const countLabel = document.getElementById('courseCount');
+            const countLabelUser = document.getElementById('courseCountUser');
+
+            pubList.innerHTML = '';
+            userList.innerHTML = '';
+
+            const keys = Object.keys(coursesObj);
+            countLabel.innerText = keys.length + " khóa học";
+            if (countLabelUser) countLabelUser.innerText = keys.length + " khóa học";
+
+            if (keys.length > 0) {
+                keys.forEach(key => {
+                    const c = coursesObj[key];
+                    let totalLessons = 0;
+                    if (c.lessonsList) {
+                        Object.keys(c.lessonsList).forEach(chap => {
+                            if (c.lessonsList[chap].subLessons) {
+                                totalLessons += Object.keys(c.lessonsList[chap].subLessons).length;
+                            }
+                        });
+                    }
+
+                    const item = `
+                        <div class="public-course-card">
+                            <img class="course-banner" src="${c.img || 'https://via.placeholder.com/1280x720'}">
+                            <div class="public-course-title">${c.title} (${totalLessons} bài)</div>
+                            <div class="public-course-price" style="display: none !important;">Giá: ${c.price || 'Miễn phí'}</div>
+                            <button class="btn-view-now" onclick="openCourseDetail('${c.id}')">Xem ngay</button>
+                        </div>
+                    `;
+                    pubList.innerHTML += item;
+                    userList.innerHTML += item;
+                });
+            } else {
+                pubList.innerHTML = "<p style='text-align:center; color:#999; padding:20px;'>Không tìm thấy khóa học nào phù hợp.</p>";
+            }
+        }
+
+        function filterCourses() {
+            const keyword = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = {};
+            Object.keys(allCoursesData).forEach(k => {
+                if (allCoursesData[k].title.toLowerCase().includes(keyword)) filtered[k] = allCoursesData[k];
+            });
+            renderCourses(filtered);
+        }
+
+        function filterUserCourses() {
+            const keyword = document.getElementById('searchInputUser').value.toLowerCase();
+            const filtered = {};
+            Object.keys(allCoursesData).forEach(k => {
+                if (allCoursesData[k].title.toLowerCase().includes(keyword)) filtered[k] = allCoursesData[k];
+            });
+            renderCourses(filtered);
+        }
+
+        function showError(id, msg) {
+            const box = document.getElementById(id);
+            box.innerText = msg;
+            box.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
